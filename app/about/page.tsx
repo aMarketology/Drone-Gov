@@ -48,7 +48,7 @@ export default function About() {
                 The Resolute Eagle is a runway-independent Unmanned Aircraft System engineered for expeditionary Intelligence, Surveillance, and Reconnaissance operations across land and maritime domains. Designed and manufactured by Resolute ISR, the platform integrates advanced sensor payloads, secure communications architecture, and modular mission systems to deliver persistent, decision-quality intelligence in austere environments.
               </p>
               <p>
-                Available in both fixed-wing and VTOL configurations, the Resolute Eagle provides above-class payload capacity, mission adaptability, and operational reliability where infrastructure is limited and access is constrained. Built on disciplined engineering and operational experience, the system is purpose-built to extend reach, enhance situational awareness, and support mission success at the tactical edge.
+                The fixed-wing Resolute Eagle provides above-class payload capacity, mission adaptability, and operational reliability where infrastructure is limited and access is constrained. Built on disciplined engineering and operational experience, the system is purpose-built to extend reach, enhance situational awareness, and support mission success at the tactical edge.
               </p>
             </div>
           </motion.div>
@@ -201,7 +201,7 @@ export default function About() {
                   Resolute ISR is known for superior capabilities and the use and integration of mission-essential technologies that greatly expand the value and accuracy of data collected. From design and development to building and manufacturing, the Resolute ISR team fosters the latest technology and skilled expertise needed to go the distance on any mission.
                 </p>
                 <p>
-                  The Resolute Eagle offers unique features and capabilities necessary for today's missions, including runway independence. Both standard fixed-wing and VTOL (Vertical Takeoff and Landing) platforms are fully runway independent, offering the soaring edge needed for successful missions on land or at sea.
+                  The Resolute Eagle offers unique features and capabilities necessary for today's missions, including runway independence. The fixed-wing Resolute Eagle is fully runway independent, offering the soaring edge needed for successful missions on land or at sea.
                 </p>
               </div>
             </motion.div>
@@ -311,7 +311,7 @@ export default function About() {
                 Contact Us
               </Link>
               <Link
-                href="/offerings"
+                href="/products"
                 className="inline-flex items-center justify-center gap-3 px-10 py-4 bg-transparent border-2 border-[#414042] rounded-full font-semibold text-[#414042] hover:bg-[#414042] hover:text-white transition-all duration-300 uppercase tracking-wider text-sm"
               >
                 View Offerings

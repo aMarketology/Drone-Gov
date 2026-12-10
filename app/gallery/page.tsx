@@ -48,9 +48,9 @@ export default function Gallery() {
     {
       id: 6,
       src: '/IMG_1173 Kenneth Burger.JPG',
-      alt: 'VTOL capabilities',
+      alt: 'Runway-independent Resolute Eagle operations',
       category: 'ISR Systems',
-      title: 'VTOL Platform'
+      title: 'Runway-Independent Platform'
     },
     {
       id: 7,

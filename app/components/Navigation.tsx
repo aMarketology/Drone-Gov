@@ -4,114 +4,129 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { navProducts, navSolutions } from '@/lib/site-data'
 
-export default function Navigation() {
+type NavItem = { name: string; href: string; children?: { name: string; href: string }[] }
+
+const items: NavItem[] = [
+  { name: 'Products', href: '/products', children: navProducts },
+  { name: 'Solutions', href: '/solutions', children: navSolutions },
+  { name: 'Integration', href: '/integration' },
+  { name: 'News', href: '/news' },
+  { name: 'Gallery', href: '/gallery' },
+  { name: 'About', href: '/about' },
+]
+
+export default function Navigation({ solid = false }: { solid?: boolean }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [openMenu, setOpenMenu] = useState<string | null>(null)
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
-    }
+    const handleScroll = () => setScrolled(window.scrollY > 50)
+    handleScroll()
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  const filled = solid || scrolled || mobileMenuOpen
 
   return (
     <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-black/20 backdrop-blur-sm'
-          : 'bg-transparent'
+        filled ? 'bg-gray-900/90 backdrop-blur-md shadow-lg' : 'bg-gradient-to-b from-black/50 to-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 py-4">
+      <div className="max-w-7xl mx-auto px-4 py-3">
         <div className="flex justify-between items-center">
-          <Link href="/" className="flex-shrink-0">
-            <div className="relative group">
-              <Image
-                src="/resolute-logo.png"
-                alt="Resolute ISR Logo"
-                width={240}
-                height={80}
-                className="h-16 w-auto transition-all duration-300 group-hover:scale-105"
-              />
-              {/* Red overlay sweep animation */}
-              <div className="absolute inset-0 bg-resolute-primary overflow-hidden">
-                <div className="absolute inset-0 bg-resolute-primary translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-700 ease-out" 
-                     style={{ mixBlendMode: 'screen' }} />
-              </div>
-            </div>
+          <Link href="/" className="flex-shrink-0" aria-label="Resolute ISR home">
+            <Image
+              src="/resolute-logo.png"
+              alt="Resolute ISR Logo"
+              width={240}
+              height={80}
+              className="h-14 w-auto transition-all duration-300 hover:scale-105"
+            />
           </Link>
 
-          {/* Desktop Menu - Only visible when scrolled */}
-          <AnimatePresence>
-            {scrolled && (
-              <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
-                className="hidden lg:flex gap-6 items-center"
+          {/* Desktop menu */}
+          <div className="hidden lg:flex gap-7 items-center">
+            {items.map((item) => (
+              <div
+                key={item.name}
+                className="relative"
+                onMouseEnter={() => item.children && setOpenMenu(item.name)}
+                onMouseLeave={() => setOpenMenu(null)}
+                onFocus={() => item.children && setOpenMenu(item.name)}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpenMenu(null)
+                }}
               >
-                {['Home', 'Services', 'Offerings', 'Gallery', 'News', 'Safety'].map((item, index) => (
-                  <motion.div
-                    key={item}
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.05 }}
-                  >
-                    <Link
-                      href={item === 'Home' ? '/' : `/${item.toLowerCase()}`}
-                      className="font-medium transition-colors relative group text-white hover:text-resolute-primary text-sm"
-                    >
-                      {item}
-                      <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-resolute-primary transition-all group-hover:w-full" />
-                    </Link>
-                  </motion.div>
-                ))}
                 <Link
-                  href="/contact"
-                  className="font-semibold px-5 py-2 rounded-lg transition-all bg-resolute-primary text-white hover:bg-red-700 text-sm"
+                  href={item.href}
+                  className="font-medium text-white hover:text-resolute-primary transition-colors text-sm py-2 inline-flex items-center gap-1"
                 >
-                  Contact Us
+                  {item.name}
+                  {item.children && (
+                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 9l-7 7-7-7" />
+                    </svg>
+                  )}
                 </Link>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                <AnimatePresence>
+                  {item.children && openMenu === item.name && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 6 }}
+                      transition={{ duration: 0.15 }}
+                      className="absolute left-0 top-full pt-2 w-64"
+                    >
+                      <div className="rounded-lg bg-white shadow-xl border border-gray-100 py-2 overflow-hidden">
+                        <Link href={item.href} className="block px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-red-50 hover:text-resolute-primary">
+                          All {item.name}
+                        </Link>
+                        <div className="my-1 border-t border-gray-100" />
+                        {item.children.map((c) => (
+                          <Link
+                            key={c.href}
+                            href={c.href}
+                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-resolute-primary"
+                          >
+                            {c.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ))}
+            <Link
+              href="/contact"
+              className="font-semibold px-5 py-2 rounded-lg transition-all bg-resolute-primary text-white hover:bg-red-700 text-sm"
+            >
+              Request a Quote
+            </Link>
+          </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile menu button */}
           <motion.button
-            className="lg:hidden flex flex-col gap-1.5 z-50"
+            className="lg:hidden flex flex-col gap-1.5 z-50 p-2"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             whileTap={{ scale: 0.9 }}
+            aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
           >
-            <motion.div
-              className="w-6 h-0.5 bg-white transition-all"
-              animate={{
-                rotate: mobileMenuOpen ? 45 : 0,
-                y: mobileMenuOpen ? 8 : 0,
-              }}
-            />
-            <motion.div
-              className="w-6 h-0.5 bg-white transition-all"
-              animate={{
-                opacity: mobileMenuOpen ? 0 : 1,
-              }}
-            />
-            <motion.div
-              className="w-6 h-0.5 bg-white transition-all"
-              animate={{
-                rotate: mobileMenuOpen ? -45 : 0,
-                y: mobileMenuOpen ? -8 : 0,
-              }}
-            />
+            <motion.div className="w-6 h-0.5 bg-white" animate={{ rotate: mobileMenuOpen ? 45 : 0, y: mobileMenuOpen ? 8 : 0 }} />
+            <motion.div className="w-6 h-0.5 bg-white" animate={{ opacity: mobileMenuOpen ? 0 : 1 }} />
+            <motion.div className="w-6 h-0.5 bg-white" animate={{ rotate: mobileMenuOpen ? -45 : 0, y: mobileMenuOpen ? -8 : 0 }} />
           </motion.button>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile menu */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
@@ -120,30 +135,42 @@ export default function Navigation() {
               exit={{ opacity: 0, height: 0 }}
               className="lg:hidden overflow-hidden"
             >
-              <div className="py-4 space-y-1 bg-white/95 backdrop-blur-lg rounded-lg mt-4 shadow-xl max-h-[70vh] overflow-y-auto">
-                {['Home', 'About', 'Services', 'Offerings', 'Gallery', 'News', 'Safety', 'Contact'].map((item, index) => (
-                  <motion.div
-                    key={item}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.05 }}
-                  >
+              <div className="py-4 space-y-1 bg-white rounded-lg mt-3 shadow-xl max-h-[75vh] overflow-y-auto">
+                {items.map((item) => (
+                  <div key={item.name}>
                     <Link
-                      href={item === 'Home' ? '/' : `/${item.toLowerCase()}`}
-                      className="block px-4 py-3 text-gray-700 hover:bg-red-50 hover:text-resolute-primary transition font-medium rounded"
+                      href={item.href}
+                      className="block px-4 py-3 text-gray-900 font-semibold hover:bg-red-50 hover:text-resolute-primary"
                       onClick={() => setMobileMenuOpen(false)}
                     >
-                      {item}
+                      {item.name}
                     </Link>
-                  </motion.div>
+                    {item.children && (
+                      <div className="pb-2">
+                        {item.children.map((c) => (
+                          <Link
+                            key={c.href}
+                            href={c.href}
+                            className="block pl-8 pr-4 py-2 text-sm text-gray-600 hover:text-resolute-primary"
+                            onClick={() => setMobileMenuOpen(false)}
+                          >
+                            {c.name}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 ))}
+                <Link href="/safety" className="block px-4 py-3 text-gray-900 font-semibold hover:bg-red-50" onClick={() => setMobileMenuOpen(false)}>
+                  Safety
+                </Link>
                 <div className="px-4 pt-2">
                   <Link
                     href="/contact"
                     className="block w-full bg-resolute-primary hover:bg-red-700 text-white text-center font-semibold px-6 py-3 rounded-lg transition"
                     onClick={() => setMobileMenuOpen(false)}
                   >
-                    Contact Us
+                    Request a Quote
                   </Link>
                 </div>
               </div>

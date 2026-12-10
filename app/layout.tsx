@@ -4,8 +4,8 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'Resolute ISR | Superior Intelligence, Surveillance & Reconnaissance',
-  description: 'Resolute ISR delivers superior UAS platforms and ISR capabilities. Original manufacturer of the Resolute Eagle with runway independence, advanced sensors, and mission-critical technology for land and sea operations.',
-  keywords: 'ISR, intelligence surveillance reconnaissance, UAS, unmanned aerial systems, Resolute Eagle, drone technology, VTOL, runway independent, aerial intelligence, C4ISR, military drones, defense contractors',
+  description: 'Resolute ISR is the original manufacturer of the Resolute Eagle, a runway-independent Group 3 UAS with up to 1,000 nm range and 21 hours endurance. Integrated payloads, advanced sensors, and mission-critical technology for land and sea operations.',
+  keywords: 'ISR, intelligence surveillance reconnaissance, UAS, unmanned aerial systems, Resolute Eagle, Group 3 UAS, drone technology, runway independent, long-range ISR, maritime domain awareness, aerial intelligence, C4ISR, military drones, defense contractors',
   metadataBase: new URL('https://resoluteisr.com'),
   openGraph: {
     type: 'website',

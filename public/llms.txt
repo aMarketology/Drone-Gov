@@ -1,0 +1,38 @@
+# Resolute ISR
+
+> Resolute ISR is the original manufacturer of the Resolute Eagle, a runway-independent, fixed-wing Group 3 unmanned aircraft system (UAS) for long-range intelligence, surveillance and reconnaissance (ISR).
+
+## Resolute Eagle key facts
+- Classification: Group 3 UAS (DoD JP 3-30: over 55 lbs and under 1,320 lbs, below 18,000 ft MSL, under 250 knots)
+- MTOW: 350 lbs. Wingspan: 18.2 ft. Cruise: 70-100 KIAS. Ceiling: 21,000 ft density altitude
+- Engines: multi-fuel XRDi RE-400 (400cc) or XRDi RE-200 (200cc)
+- Range: 600 nm (RE-400) / 1,000 nm (RE-200). Endurance: 10-12 hours (RE-400) / 21 hours (RE-200)
+- Payload: fuselage bay (10.5 x 8.66 x 11 in, tested to 80 lbs) plus under-wing hardpoints
+- Launch: pneumatic launcher and javelin. Recovery: belly landing on Kevlar skid tray. No runway required
+- Integrated payload partners: Arkeus, Trillium. Customer-requested payloads can be integrated
+- Links: pLEO SATCOM (Starlink / Starshield), Silvus StreamCaster 4400, Persistent MPU5, LOI 3 with ATAK
+
+## Products
+- [Products](https://resoluteisr.com/products)
+- [Resolute Eagle specifications](https://resoluteisr.com/products/resolute-eagle)
+- [Payloads](https://resoluteisr.com/products/payloads)
+- [Radios and communications](https://resoluteisr.com/products/radios)
+- [Accessories](https://resoluteisr.com/products/accessories)
+- [Training, spares and support](https://resoluteisr.com/products/support)
+
+## Solutions
+- [Maritime domain awareness](https://resoluteisr.com/solutions/maritime-domain-awareness)
+- [Long-range ISR](https://resoluteisr.com/solutions/long-range-isr)
+- [Border protection](https://resoluteisr.com/solutions/border-protection)
+- [Force protection](https://resoluteisr.com/solutions/force-protection)
+- [Anti-piracy](https://resoluteisr.com/solutions/anti-piracy)
+- [Firefighting support](https://resoluteisr.com/solutions/firefighting)
+- [Search and rescue](https://resoluteisr.com/solutions/search-and-rescue)
+- [Pattern of life recognition](https://resoluteisr.com/solutions/pattern-of-life)
+
+## More
+- [Custom payload integration](https://resoluteisr.com/integration)
+- [What is a Group 3 UAS?](https://resoluteisr.com/learn/group-3-uas)
+- [FAQ](https://resoluteisr.com/faq)
+- [News](https://resoluteisr.com/news)
+- [Contact](https://resoluteisr.com/contact)

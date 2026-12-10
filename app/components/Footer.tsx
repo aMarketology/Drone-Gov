@@ -6,17 +6,19 @@ import { motion } from 'framer-motion'
 
 export default function Footer() {
   const services = [
-    'UAS Platforms',
-    'ISR Mission Support',
-    'Sensor Integration',
-    'Training & Certification',
+    'Resolute Eagle UAS',
+    'Payloads',
+    'Radios & Comms',
+    'Training & Support',
   ]
 
   const quickLinks = [
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
-    { name: 'Services', href: '/services' },
-    { name: 'Offerings', href: '/offerings' },
+    { name: 'Products', href: '/products' },
+    { name: 'Solutions', href: '/solutions' },
+    { name: 'Integration', href: '/integration' },
+    { name: 'FAQ', href: '/faq' },
     { name: 'Gallery', href: '/gallery' },
     { name: 'News', href: '/news' },
     { name: 'Safety', href: '/safety' },
@@ -24,7 +26,7 @@ export default function Footer() {
   ]
 
   const capabilities = [
-    'Intelligence', 'Surveillance', 'Reconnaissance', 'C4ISR', 'VTOL Systems'
+    'Intelligence', 'Surveillance', 'Reconnaissance', 'C4ISR', 'Group 3 UAS'
   ]
 
   return (
@@ -170,7 +172,10 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="py-6 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
-          <p>&copy; 2026 Resolute ISR. All rights reserved.</p>
+          <div>
+            <p>&copy; 2026 Resolute ISR. All rights reserved.</p>
+            <p className="mt-1 text-xs text-gray-500">Product information is subject to U.S. export control laws and regulations. Contact us for details.</p>
+          </div>
           <div className="flex gap-6">
             <Link href="#" className="hover:text-gray-200 transition">Privacy Policy</Link>
             <Link href="#" className="hover:text-gray-200 transition">Terms of Service</Link>

@@ -129,6 +129,8 @@ export default function Contact() {
                   >
                     <option value="">Select inquiry type</option>
                     <option value="general">General Inquiry</option>
+                    <option value="quote">Request a Quote</option>
+                    <option value="custom-payload">Custom Payload Integration</option>
                     <option value="sales">Sales</option>
                     <option value="support">Technical Support</option>
                     <option value="partnership">Partnership</option>

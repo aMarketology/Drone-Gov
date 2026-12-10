@@ -10,6 +10,7 @@ const config: Config = {
     extend: {
       colors: {
         primary: '#ff8c00',
+        'resolute-primary': '#ee3124',
         dark: '#1a1a1a',
         darkAlt: '#2d2d2d',
         light: '#f8f9fa',

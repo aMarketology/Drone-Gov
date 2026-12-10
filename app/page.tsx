@@ -126,6 +126,60 @@ export default function Home() {
         </div>
       </section>
 
+      {/* === GROUP 3 + PRODUCTS + SOLUTIONS + CUSTOMIZATION === */}
+      <section className="py-20 bg-[#f2f2f2]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+            <div>
+              <div className="w-16 h-1 bg-[#ee3124] mb-6"></div>
+              <h2 className="text-4xl font-light text-[#414042] mb-6">A Group 3 UAS built for long-range ISR.</h2>
+              <p className="text-lg text-[#414042] leading-relaxed mb-4">
+                Group 3 is the DoD classification for unmanned aircraft over 55 lbs and under 1,320 lbs, flying below 18,000 ft MSL at under 250 knots. The Resolute Eagle delivers up to 1,000 nm of range and 21 hours of endurance at 350 lbs MTOW, with no runway required.
+              </p>
+              <Link href="/learn/group-3-uas" className="text-[#ee3124] font-semibold hover:underline">What is Group 3? →</Link>
+            </div>
+            <div className="grid grid-cols-2 gap-4 text-center">
+              {[
+                ['1,000 nm', 'Max range'],
+                ['21 hrs', 'Max endurance'],
+                ['350 lbs', 'MTOW'],
+                ['80 lbs', 'Tested bay payload'],
+              ].map(([v, l]) => (
+                <div key={l} className="bg-white rounded-lg p-6 shadow-sm">
+                  <p className="text-3xl font-bold text-[#ee3124]">{v}</p>
+                  <p className="mt-1 text-sm uppercase tracking-wider text-[#414042]">{l}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+            {[
+              { t: 'Products', d: 'Resolute Eagle specs, payloads, radios and accessories.', h: '/products' },
+              { t: 'Solutions', d: 'Maritime domain awareness, long-range ISR and more.', h: '/solutions' },
+              { t: 'Custom Integration', d: 'We integrate customer-requested payloads.', h: '/integration' },
+            ].map((c) => (
+              <Link key={c.h} href={c.h} className="group bg-white rounded-lg p-8 shadow-sm hover:shadow-lg transition">
+                <div className="w-12 h-1 bg-[#ee3124] mb-4"></div>
+                <h3 className="text-2xl font-light text-[#414042] mb-3">{c.t}</h3>
+                <p className="text-[#414042] mb-4">{c.d}</p>
+                <span className="text-[#ee3124] font-semibold">Explore →</span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="bg-[#414042] text-white rounded-lg p-10 md:p-14 text-center">
+            <h2 className="text-3xl md:text-4xl font-light mb-4">Your payload. Our aircraft.</h2>
+            <p className="text-lg text-gray-200 max-w-3xl mx-auto mb-8">
+              Our engineers integrate customer-requested payloads on a modular architecture, based on your size, weight and power requirements.
+            </p>
+            <Link href="/integration" className="inline-flex px-10 py-4 bg-[#ee3124] rounded-full font-semibold text-white hover:bg-[#d12b1f] transition uppercase tracking-wider text-sm">
+              Submit Payload Specs
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* === COMBINED CONTENT SECTION - 2 COLUMNS === */}
       <section className="relative py-8 lg:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -229,7 +283,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start gap-4">
                   <span className="font-semibold min-w-[200px]">Max. Take-Off Weight (MTOW):</span>
-                  <span>300 lbs.</span>
+                  <span>350 lbs.</span>
                 </div>
                 <div className="flex items-start gap-4">
                   <span className="font-semibold min-w-[200px]">Max. Payload Power:</span>
@@ -251,10 +305,10 @@ export default function Home() {
 
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
-                  href="/offerings"
+                  href="/products"
                   className="inline-flex items-center justify-center gap-3 px-10 py-4 bg-transparent border-2 border-[#414042] rounded-full font-semibold text-[#414042] hover:bg-[#414042] hover:text-white transition-all duration-300 uppercase tracking-wider text-sm whitespace-nowrap"
                 >
-                  Explore Offerings
+                  Explore Products
                 </Link>
                 <a
                   href="/OV-1.pdf"
