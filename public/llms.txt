@@ -14,11 +14,11 @@
 
 ## Products
 - [Products](https://resoluteisr.com/products)
-- [Resolute Eagle specifications](https://resoluteisr.com/products/resolute-eagle)
-- [Payloads](https://resoluteisr.com/products/payloads)
-- [Radios and communications](https://resoluteisr.com/products/radios)
-- [Accessories](https://resoluteisr.com/products/accessories)
-- [Training, spares and support](https://resoluteisr.com/products/support)
+- [Resolute Eagle specifications](https://resoluteisr.com/products#aircraft)
+- [Payloads](https://resoluteisr.com/products#payloads)
+- [Radios and communications](https://resoluteisr.com/products#radios)
+- [Accessories](https://resoluteisr.com/products#ground-segment)
+- [Training, spares and support](https://resoluteisr.com/products#support)
 
 ## Solutions
 - [Maritime domain awareness](https://resoluteisr.com/solutions/maritime-domain-awareness)

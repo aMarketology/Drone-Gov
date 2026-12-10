@@ -36,7 +36,7 @@ export default function Group3Page() {
             Group 3 sits between small tactical aircraft and large, runway-bound systems. It offers meaningful payload, range and endurance while remaining practical to deploy and support.
           </p>
           <p>
-            The Resolute Eagle is built for this class: 350 lbs MTOW, up to 1,000 nm of range, up to 21 hours of endurance, and runway-independent launch and recovery. See the full <Link href="/products/resolute-eagle" className="text-resolute-primary font-semibold hover:underline">Resolute Eagle specifications</Link>.
+            The Resolute Eagle is built for this class: 350 lbs MTOW, up to 1,000 nm of range, up to 21 hours of endurance, and runway-independent launch and recovery. See the full <Link href="/products#aircraft" className="text-resolute-primary font-semibold hover:underline">Resolute Eagle specifications</Link>.
           </p>
         </Prose>
       </Section>

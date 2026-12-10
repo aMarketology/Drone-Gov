@@ -4,13 +4,13 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { navProducts, navSolutions } from '@/lib/site-data'
+import { navSolutions } from '@/lib/site-data'
 
-type NavItem = { name: string; href: string; children?: { name: string; href: string }[] }
+type NavItem = { name: string; href?: string; children?: { name: string; href: string }[] }
 
 const items: NavItem[] = [
-  { name: 'Products', href: '/products', children: navProducts },
-  { name: 'Solutions', href: '/solutions', children: navSolutions },
+  { name: 'Products', href: '/products' },
+  { name: 'Solutions', children: navSolutions },
   { name: 'Integration', href: '/integration' },
   { name: 'News', href: '/news' },
   { name: 'Gallery', href: '/gallery' },
@@ -64,17 +64,33 @@ export default function Navigation({ solid = false }: { solid?: boolean }) {
                   if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpenMenu(null)
                 }}
               >
-                <Link
-                  href={item.href}
-                  className="font-medium text-white hover:text-resolute-primary transition-colors text-sm py-2 inline-flex items-center gap-1"
-                >
-                  {item.name}
-                  {item.children && (
-                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  )}
-                </Link>
+                {item.href ? (
+                  <Link
+                    href={item.href}
+                    className="font-medium text-white hover:text-resolute-primary transition-colors text-sm py-2 inline-flex items-center gap-1"
+                  >
+                    {item.name}
+                    {item.children && (
+                      <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    )}
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setOpenMenu(openMenu === item.name ? null : item.name)}
+                    aria-expanded={openMenu === item.name}
+                    className="font-medium text-white hover:text-resolute-primary transition-colors text-sm py-2 inline-flex items-center gap-1 cursor-default"
+                  >
+                    {item.name}
+                    {item.children && (
+                      <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    )}
+                  </button>
+                )}
                 <AnimatePresence>
                   {item.children && openMenu === item.name && (
                     <motion.div
@@ -85,14 +101,19 @@ export default function Navigation({ solid = false }: { solid?: boolean }) {
                       className="absolute left-0 top-full pt-2 w-64"
                     >
                       <div className="rounded-lg bg-white shadow-xl border border-gray-100 py-2 overflow-hidden">
-                        <Link href={item.href} className="block px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-red-50 hover:text-resolute-primary">
-                          All {item.name}
-                        </Link>
-                        <div className="my-1 border-t border-gray-100" />
+                        {item.href && (
+                          <>
+                            <Link href={item.href} className="block px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-red-50 hover:text-resolute-primary">
+                              All {item.name}
+                            </Link>
+                            <div className="my-1 border-t border-gray-100" />
+                          </>
+                        )}
                         {item.children.map((c) => (
                           <Link
                             key={c.href}
                             href={c.href}
+                            onClick={() => setOpenMenu(null)}
                             className="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-resolute-primary"
                           >
                             {c.name}
@@ -138,13 +159,17 @@ export default function Navigation({ solid = false }: { solid?: boolean }) {
               <div className="py-4 space-y-1 bg-white rounded-lg mt-3 shadow-xl max-h-[75vh] overflow-y-auto">
                 {items.map((item) => (
                   <div key={item.name}>
-                    <Link
-                      href={item.href}
-                      className="block px-4 py-3 text-gray-900 font-semibold hover:bg-red-50 hover:text-resolute-primary"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      {item.name}
-                    </Link>
+                    {item.href ? (
+                      <Link
+                        href={item.href}
+                        className="block px-4 py-3 text-gray-900 font-semibold hover:bg-red-50 hover:text-resolute-primary"
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        {item.name}
+                      </Link>
+                    ) : (
+                      <div className="px-4 py-3 text-gray-900 font-semibold">{item.name}</div>
+                    )}
                     {item.children && (
                       <div className="pb-2">
                         {item.children.map((c) => (

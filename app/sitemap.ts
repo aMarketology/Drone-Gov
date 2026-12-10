@@ -1,18 +1,16 @@
 import type { MetadataRoute } from 'next'
 import fs from 'fs'
 import path from 'path'
-import { SITE_URL, payloads, radios, solutions } from '@/lib/site-data'
+import { SITE_URL, solutions } from '@/lib/site-data'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
   const staticRoutes = [
-    '', '/about', '/products', '/products/resolute-eagle', '/products/payloads', '/products/radios',
-    '/products/accessories', '/products/support', '/solutions', '/integration', '/learn/group-3-uas',
+    '', '/about', '/products',
+    '/solutions', '/integration', '/learn/group-3-uas',
     '/faq', '/news', '/gallery', '/safety', '/contact',
   ]
   const dynamic = [
-    ...payloads.map((p) => `/products/payloads/${p.slug}`),
-    ...radios.map((p) => `/products/radios/${p.slug}`),
     ...solutions.map((s) => `/solutions/${s.slug}`),
   ]
   let news: string[] = []

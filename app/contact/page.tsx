@@ -6,7 +6,6 @@ import Image from 'next/image'
 import Navigation from '../components/Navigation'
 import Footer from '../components/Footer'
 import { useState } from 'react'
-import emailjs from '@emailjs/browser'
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -36,20 +35,16 @@ export default function Contact() {
     setError('')
 
     try {
-      await emailjs.send(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
-        {
-          inquiry_type: formData.inquiryType || 'Not specified',
-          company_name: formData.companyName || 'Not provided',
-          company_address: formData.companyAddress || 'Not provided',
-          from_name: formData.name,
-          from_email: formData.email,
-          phone: formData.phone || 'Not provided',
-          message: formData.message,
-        },
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
-      )
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      })
+
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}))
+        throw new Error(data.error || 'Failed to send message. Please try again.')
+      }
 
       setSubmitted(true)
       setFormData({
@@ -63,7 +58,7 @@ export default function Contact() {
       })
       setTimeout(() => setSubmitted(false), 5000)
     } catch (err) {
-      setError('Failed to send message. Please try again.')
+      setError(err instanceof Error ? err.message : 'Failed to send message. Please try again.')
     } finally {
       setIsSubmitting(false)
     }
@@ -297,11 +292,11 @@ export default function Contact() {
                     Quick Links
                   </h3>
                   <div className="space-y-2">
-                    <Link href="/services" className="block text-lg text-[#414042] hover:text-[#ee3124] transition">
-                      → Offerings
+                    <Link href="/products" className="block text-lg text-[#414042] hover:text-[#ee3124] transition">
+                      → Products
                     </Link>
-                    <Link href="/services" className="block text-lg text-[#414042] hover:text-[#ee3124] transition">
-                      → Services
+                    <Link href="/integration" className="block text-lg text-[#414042] hover:text-[#ee3124] transition">
+                      → Custom Integration
                     </Link>
                     <Link href="/gallery" className="block text-lg text-[#414042] hover:text-[#ee3124] transition">
                       → Gallery
