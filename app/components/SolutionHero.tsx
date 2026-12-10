@@ -114,21 +114,11 @@ export default function SolutionHero({
               {eyebrow}
             </motion.p>
 
-            {/* Headline with homepage-matched red hover block sweep */}
-            <div className="group relative mt-4 inline-block max-w-5xl cursor-default overflow-hidden px-3 py-3 -mx-3">
-              <div
-                aria-hidden
-                className="absolute inset-y-0 -left-[8%] w-[116%] -translate-x-[115%] -skew-x-12 bg-red-900 transition-transform duration-[2800ms] ease-out group-hover:translate-x-0 group-hover:duration-700"
-              />
-              <div
-                aria-hidden
-                className="absolute inset-y-0 -left-[8%] w-[116%] -translate-x-[115%] -skew-x-12 bg-resolute-primary transition-transform delay-100 duration-[2800ms] ease-out group-hover:translate-x-0 group-hover:duration-700"
-              />
-              <div className="relative z-10">
-                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.15] tracking-tight text-white drop-shadow-2xl">
-                  <Reveal delay={0.25}>{title}</Reveal>
-                </h1>
-              </div>
+            {/* Headline */}
+            <div className="relative mt-4 max-w-5xl">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.15] tracking-tight text-white drop-shadow-2xl">
+                <Reveal delay={0.25}>{title}</Reveal>
+              </h1>
             </div>
 
             <motion.div

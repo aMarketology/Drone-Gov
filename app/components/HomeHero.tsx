@@ -271,10 +271,7 @@ export default function HomeHero() {
                 INTELLIGENCE · SURVEILLANCE · RECONNAISSANCE
               </motion.p>
 
-              <div className="group relative mt-3 cursor-default overflow-hidden px-4 py-5 md:px-12">
-                {/* Hover: layered red blocks sweep across behind the headline */}
-                <div aria-hidden className="absolute inset-y-0 -left-[8%] w-[116%] -translate-x-[115%] -skew-x-12 bg-red-900 transition-transform duration-[2800ms] ease-out group-hover:translate-x-0 group-hover:duration-700" />
-                <div aria-hidden className="absolute inset-y-0 -left-[8%] w-[116%] -translate-x-[115%] -skew-x-12 bg-resolute-primary transition-transform delay-100 duration-[2800ms] ease-out group-hover:translate-x-0 group-hover:duration-700" />
+              <div className="relative mt-3 px-4 py-5 md:px-12">
                 <div className="relative z-10">
               <h1 className="mt-5 text-5xl sm:text-6xl md:text-8xl font-bold tracking-tight text-white drop-shadow-2xl">
                 <Reveal delay={0.35}>RESOLUTE EAGLE</Reveal>
